@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopShop - 管理</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">ShopShop</a></div>
+    <div class="nav">
+      <a href="index.html">首页</a>
+      <a href="login.html">登录</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>管理面板</h2>
+    <div id="admin-auth-check" class="form">
+      <p>正在检查权限...</p>
+    </div>
+    <div id="admin-content" style="display:none;">
+      <div class="form">
+        <p>请使用管理员账号创建和管理商品。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="createProduct()">创建商品</button>
+          <button class="btn" onclick="adminFetchProducts()">商品管理</button>
+          <button class="btn" onclick="adminFetchOrders()">查看订单</button>
+          <button class="btn" onclick="adminFetchCustomers()">客户列表</button>
+          <button class="btn" onclick="adminFetchLogs()">操作日志</button>
+        </div>
+      </div>
+
+      <div id="admin-area" style="margin-top:16px"></div>
+
+      <h3 style="margin-top:20px">销售统计</h3>
+      <div class="form">
+        <label>起始时间（ISO-8601，可选）：</label>
+        <input id="sales-from" class="input" placeholder="2023-01-01T00:00:00Z" />
+        <label>结束时间（ISO-8601，可选）：</label>
+        <input id="sales-to" class="input" placeholder="2023-12-31T23:59:59Z" />
+        <div style="text-align:right"><button class="btn" onclick="adminSalesReport()">查询</button></div>
+        <div id="sales-result" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // 立即检查登录状态，未登录则重定向
+    (function() {
+      // 检查是否有token
+      let token = null;
+      try {
+        // 从localStorage获取token
+        token = localStorage.getItem('token');
+        if (!token) {
+          // 尝试从全局变量获取
+          if (window.TOKEN) {
+            token = window.TOKEN;
+          }
+        }
+      } catch(e) {
+        console.error('获取登录状态失败', e);
+      }
+      
+      if (!token) {
+        // 未登录，立即重定向到登录页面
+        alert('请先登录');
+        window.location.href = 'login.html';
+        return; // 停止执行后续代码
+      }
+      
+      // 已登录，继续检查管理员权限
+      async function checkAdminAccess() {
+        try {
+          const admin = await window.isAdmin();
+          if (!admin) {
+            document.getElementById('admin-auth-check').innerHTML = '<p>您没有管理员权限访问此页面</p>';
+            return;
+          }
+          
+          // 用户具有管理员权限，显示管理内容
+          document.getElementById('admin-auth-check').style.display = 'none';
+          document.getElementById('admin-content').style.display = 'block';
+        } catch (e) {
+          console.error('检查管理员权限失败', e);
+          console.error('错误详情:', e);
+          document.getElementById('admin-auth-check').innerHTML = '<p>权限验证失败，请重新登录</p>';
+        }
+      }
+
+      // 页面加载时检查权限
+      document.addEventListener('DOMContentLoaded', checkAdminAccess);
+    })();
+  </script>
+</body>
+</html>

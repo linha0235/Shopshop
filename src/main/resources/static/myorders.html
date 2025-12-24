@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>我的订单 - ShopShop</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">ShopShop</a></div>
+    <div class="nav" id="user-info">
+      <a href="index.html">首页</a>
+      <a href="cart.html">购物车</a>
+      <a href="browsing-history.html">浏览历史</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>我的订单</h2>
+    <div id="orders-area">
+      <p>正在加载订单...</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // 页面加载时获取用户订单
+    document.addEventListener('DOMContentLoaded', async function() {
+      // 更新用户信息和购物车徽章
+      await window.updateUser();
+      await window.updateCartBadge();
+      
+      // 加载订单
+      if (window.loadMyOrders) {
+        window.loadMyOrders();
+      }
+    });
+  </script>
+</body>
+</html>

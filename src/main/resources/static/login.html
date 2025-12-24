@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopShop - 登录</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">ShopShop</a></div>
+    <div class="nav">
+      <a href="index.html">首页</a>
+      <a href="myorders.html">我的订单</a>
+      <a href="browsing-history.html">浏览历史</a>
+      <a href="register.html">注册</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="form">
+      <h3>用户登录</h3>
+      <input id="email" class="input" placeholder="邮箱" />
+      <input id="password" type="password" class="input" placeholder="密码" />
+      <div style="text-align:right">
+        <button class="btn" onclick="doLogin()">登录</button>
+      </div>
+      <div style="text-align:center; margin-top:10px;">
+        <a href="register.html">还没有账户？立即注册</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

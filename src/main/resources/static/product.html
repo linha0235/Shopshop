@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>商品详情 - ShopShop</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">ShopShop</a></div>
+    <div class="nav"><a href="index.html">首页</a><a href="cart.html">购物车</a></div>
+  </div>
+
+  <div class="container">
+    <div id="product-area" class="form"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // load product id from query
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      if(id && window.loadProductDetail) window.loadProductDetail(id);
+    })();
+  </script>
+</body>
+</html>
